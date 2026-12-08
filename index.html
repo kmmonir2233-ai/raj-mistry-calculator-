@@ -1,44 +1,56 @@
 <!doctype html>
 <html lang="bn">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#171717"><meta name="description" content="রাজমিস্ত্রির নির্মাণ কাজের পরিমাণ নির্ণয়ের ক্যালকুলেটর">
-  <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
-  <title>রাজমিস্ত্রির হিসাব ক্যালকুলেটর</title><link rel="stylesheet" href="style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#174c3c"><meta name="description" content="রাজমিস্ত্রির নির্মাণ সামগ্রীর প্রাথমিক হিসাবের অ্যাপ">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>রাজমিস্ত্রি ক্যালকুলেটর</title>
+<style>
+:root{--g:#174c3c;--bg:#f2f6f3;--card:#fff;--ink:#17251e;--muted:#65756b;--line:#d9e4dc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Noto Sans Bengali",sans-serif}
+header{background:var(--g);color:white;padding:16px;position:sticky;top:0;z-index:5}header h1{font-size:20px;margin:0}header p{font-size:12px;margin:4px 0 0;opacity:.88}
+main{max-width:780px;margin:auto;padding:13px}.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tile{padding:15px 10px;min-height:65px;text-align:left;border:1px solid var(--line);border-radius:12px;background:white;font-weight:700;color:var(--ink);font-size:15px}
+h2{font-size:18px;margin:0 0 10px}.muted,.hint{font-size:12px;color:var(--muted);line-height:1.6}.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+label{display:block;font-size:13px;font-weight:650;margin:10px 0 5px}input,select{width:100%;padding:11px;border:1px solid #c9d7ce;border-radius:9px;background:white;font-size:16px;color:var(--ink)}
+button{cursor:pointer}.primary,.soft,.danger{border:0;border-radius:10px;padding:12px 15px;font-weight:700;font-size:14px}.primary{background:var(--g);color:white}.soft{background:#e7f0e9;color:var(--g)}.danger{background:#fcebea;color:#9d2720}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.result{background:#edf5ef;padding:12px;border-radius:10px;margin-top:12px;line-height:1.9;font-size:14px}
+.hidden{display:none!important}.toprow{display:flex;justify-content:space-between;align-items:center;gap:10px}.toprow button{background:transparent;color:white;border:0;font-weight:700}
+footer{max-width:780px;margin:auto;padding:15px 16px 28px;color:var(--muted);font-size:13px;line-height:1.9}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
 </head>
 <body>
-<header class="top"><div class="brand-icon">🏗️</div><div><h1>রাজমিস্ত্রির হিসাব</h1><p>RAJ MISTRY CALCULATOR</p></div><button id="installBtn" class="install hidden">ইনস্টল</button></header>
+<header><div class="toprow"><h1>রাজমিস্ত্রি ক্যালকুলেটর</h1><button id="back" class="hidden">← ফিরে যান</button></div><p>নির্মাণ সামগ্রীর হিসাব • অফলাইন ব্যবহারের সুবিধা</p></header>
 <main>
-  <section class="panel login"><div><b>ব্যবহারকারী লগইন</b><p id="loginStatus">Google লগইন চালু করতে অ্যাপ-মালিকের Firebase সেটআপ প্রয়োজন।</p></div><button id="googleBtn" class="google" disabled>Google লগইন (সেটআপ বাকি)</button></section>
-  <section class="panel">
-    <div class="section-head"><h2>কাজ নির্বাচন করুন</h2><span class="offline" id="connection">● সংযোগ পরীক্ষা</span></div>
-    <nav class="tabs" id="tabs" aria-label="হিসাবের পেজ">
-      <button class="tab active" data-type="footing">ফুটিং</button><button class="tab" data-type="column">পিলার</button><button class="tab" data-type="gradeBeam">গ্রেড বিম</button><button class="tab" data-type="roofBeam">ছাদ বিম</button><button class="tab" data-type="slab">ছাদ</button><button class="tab" data-type="masonry">গাঁথুনি</button><button class="tab" data-type="plaster">প্লাস্টার</button>
-    </nav>
-    <div class="page-title"><h2 id="pageTitle">ফুটিং হিসাব</h2><p class="notice" id="typeNote">ফুটিংয়ের দৈর্ঘ্য, প্রস্থ ও পুরুত্ব দিন।</p></div>
-    <div class="subhead">মাপ ও সংখ্যা</div>
-    <div class="grid">
-      <label>দৈর্ঘ্য <div class="unit"><input id="length" type="number" min="0" step="any" value="6"><select id="lengthUnit" aria-label="দৈর্ঘ্যের একক"><option value="ft">ফুট</option><option value="in">ইঞ্চি</option><option value="m">মিটার</option><option value="mm">মিলিমিটার</option></select></div></label>
-      <label>প্রস্থ <div class="unit"><input id="width" type="number" min="0" step="any" value="6"><select id="widthUnit" aria-label="প্রস্থের একক"><option value="ft">ফুট</option><option value="in">ইঞ্চি</option><option value="m">মিটার</option><option value="mm">মিলিমিটার</option></select></div></label>
-      <label id="heightLabel">উচ্চতা / পুরুত্ব <div class="unit"><input id="height" type="number" min="0" step="any" value="1"><select id="heightUnit" aria-label="উচ্চতার একক"><option value="ft">ফুট</option><option value="in">ইঞ্চি</option><option value="m">মিটার</option><option value="mm">মিলিমিটার</option></select></div></label>
-      <label id="countLabel">ফুটিংয়ের সংখ্যা <input id="count" type="number" min="1" step="1" value="1"></label>
-    </div>
-    <div class="subhead">ফলাফলের আয়তনের একক</div>
-    <label>সব আয়তনের ফলাফল দেখাবেন <select id="resultUnit"><option value="cft">ঘনফুট (CFT)</option><option value="m3">ঘনমিটার (m³)</option></select></label>
-    <div class="subhead">কংক্রিট / মর্টারের অনুপাত</div>
-    <div class="grid ratios"><label>সিমেন্ট <input id="cementRatio" type="number" min="0" step="any" value="1"></label><label>বালু <input id="sandRatio" type="number" min="0" step="any" value="2"></label><label>পাথর / খোয়া <input id="stoneRatio" type="number" min="0" step="any" value="4"></label></div>
-    <label class="check"><input id="useStone" type="checkbox" checked> পাথর / খোয়া ব্যবহার হবে</label>
-    <div class="subhead">রডের হিসাব (প্রাথমিক অনুমান)</div>
-    <div class="grid">
-      <label>রডের ব্যাস (মিমি)<input id="dia" type="number" min="0" step="any" value="12"></label>
-      <label>রডের ব্যবধান (ইঞ্চি)<input id="spacing" type="number" min="0" step="any" value="6"></label>
-      <label>ক্লিয়ার কভার <div class="unit"><input id="cover" type="number" min="0" step="any" value="50"><select id="coverUnit"><option value="mm">মিলিমিটার</option><option value="in">ইঞ্চি</option><option value="m">মিটার</option><option value="ft">ফুট</option></select></div></label>
-      <label>অতিরিক্ত / অপচয় (%)<input id="waste" type="number" min="0" step="any" value="5"></label>
-    </div>
-    <div class="actions"><button id="calculate" class="primary">হিসাব করুন</button><button id="clear" class="secondary">ক্লিয়ার</button><button id="save" class="secondary">প্রজেক্টে সংরক্ষণ</button></div>
-  </section>
-  <section class="panel results" id="results"><h2>হিসাবের ফলাফল</h2><p class="empty">মাপ দিয়ে “হিসাব করুন” চাপুন।</p></section>
-  <section class="panel"><h2>প্রজেক্ট ফাইল</h2><p class="muted">এই ফোনে সংরক্ষিত হিসাবগুলো এখানে থাকবে। ইন্টারনেট ছাড়াও দেখা যাবে।</p><div id="projects" class="projects"><p class="empty">এখনো কোনো হিসাব সংরক্ষণ করা হয়নি।</p></div></section>
-  <footer class="panel footer"><b>প্রস্তুতকারক: মোঃ মনিরুল ইসলাম</b><p>মাটিরাঙা / খাগড়াছড়ি</p><p>Gmail: <a href="mailto:kmmonir2233@gmail.com">kmmonir2233@gmail.com</a></p><p>মোবাইল: <a href="tel:01690036503">01690036503</a></p><small>নির্মাণের পরিমাণ নির্ণয়ের সহায়ক। কাঠামোগত ডিজাইন ও রডের চূড়ান্ত বিবরণ প্রকৌশলীর নকশা অনুযায়ী যাচাই করুন।</small></footer>
-</main><div id="toast" role="status"></div><script src="app.js"></script>
+<section id="auth" class="panel">
+<h2>Google অ্যাকাউন্ট দিয়ে প্রবেশ</h2>
+<p class="muted">প্রথমবার Google লগইন করতে ইন্টারনেট লাগবে। লগইন সফল হলে হিসাবের পেজগুলো অফলাইনে ব্যবহার করা যাবে।</p>
+<button class="primary" id="googleLogin">Google দিয়ে লগইন</button>
+<p id="authMsg" class="hint">Firebase কনফিগারেশন যুক্ত না করা পর্যন্ত Google লগইন চালু হবে না।</p>
+<button class="soft hidden" id="logout">লগআউট</button>
+</section>
+<section id="app" class="hidden">
+<div id="home">
+<div class="panel"><b id="welcome">স্বাগতম</b><p class="muted">হিসাব করতে নিচের বিভাগ নির্বাচন করুন।</p></div>
+<div class="grid" id="nav"></div>
+<div class="panel" style="margin-top:12px"><h2>প্রজেক্ট ফাইল</h2><p class="muted">প্রজেক্ট এই মোবাইলের ব্রাউজারে সংরক্ষিত থাকবে।</p><div class="actions"><button class="soft" id="save">বর্তমান হিসাব সংরক্ষণ</button><button class="soft" id="list">সংরক্ষিত হিসাব দেখুন</button></div><div id="saved" class="muted"></div></div>
+</div>
+<div id="calc" class="hidden">
+<div class="panel"><h2 id="pageTitle"></h2><p class="muted">দৈর্ঘ্য, প্রস্থ ও উচ্চতা একই নির্বাচিত এককে দিন। সংখ্যা দিয়ে মোট আইটেম নির্ধারণ করুন।</p>
+<div class="row"><div><label>মাপের একক</label><select id="unit"><option value="ft">ফুট</option><option value="m">মিটার</option></select></div><div><label>আইটেম সংখ্যা</label><input id="qty" type="number" min="1" value="1"></div></div>
+<div class="row"><div><label>দৈর্ঘ্য</label><input id="L" type="number" min="0" step="any"></div><div><label>প্রস্থ</label><input id="W" type="number" min="0" step="any"></div></div>
+<div class="row"><div><label>উচ্চতা / পুরুত্ব</label><input id="H" type="number" min="0" step="any"></div><div><label>কাজের ধরন</label><select id="work"><option value="concrete">কংক্রিট / ঢালাই</option><option value="plaster">প্লাস্টার (দৈর্ঘ্য × উচ্চতা)</option><option value="wall">গাঁথুনি / দেয়াল</option></select></div></div>
+<div class="row"><div><label>কংক্রিট রেশিও</label><select id="ratio"><option>1:1.5:3</option><option selected>1:2:4</option><option>1:1.5:2</option><option>1:3:6</option></select></div><div><label>অপচয় (%)</label><input id="waste" type="number" min="0" value="5"></div></div>
+<div class="row"><div><label>রডের ব্যাস (মিমি)</label><select id="dia"><option>8</option><option>10</option><option selected>12</option><option>16</option><option>20</option><option>25</option><option>32</option></select></div><div><label>প্রতি আইটেমে রডের পিস</label><input id="bars" type="number" min="0" value="4"></div></div>
+<div class="row"><div><label>প্রতি রডের দৈর্ঘ্য (নির্বাচিত এককে)</label><input id="barL" type="number" min="0" step="any"></div><div><label>ক্লিয়ার কভার</label><input id="cover" type="number" min="0" value="1" step="any"></div></div>
+<div class="row"><div><label>কভার একক</label><select id="coverUnit"><option>ইঞ্চি</option><option>মিলিমিটার</option><option>সেন্টিমিটার</option></select></div><div><label>নোট / প্রজেক্ট নাম</label><input id="note" type="text" placeholder="ঐচ্ছিক"></div></div>
+<div class="actions"><button class="primary" id="run">হিসাব করুন</button><button class="danger" id="clear">ক্লিয়ার</button></div>
+<div id="result" class="result hidden"></div>
+<p class="hint">সতর্কতা: ফলাফল প্রাথমিক পরিমাণ অনুমান। রডের ড্রয়িং, স্টিরাপ, ল্যাপ, বেন্ড, কাঠামোগত ডিজাইন, দেয়ালের ফাঁকা অংশ, প্লাস্টারের পুরুত্ব ইত্যাদি পূর্ণাঙ্গভাবে গণনা করা হয় না। প্রকৌশলীর অনুমোদিত ড্রয়িং অনুসরণ করুন।</p>
+</div></div>
+</section>
+</main>
+<footer><b>অ্যাপ প্রস্তুতকারক: মোঃ মনিরুল ইসলাম</b><br>মাটিরাঙা / খাগড়াছড়ি<br>Gmail: kmmonir2233@gmail.com<br>মোবাইল: 01690036503</footer>
+<script type="module" src="./app.js"></script>
 </body></html>
