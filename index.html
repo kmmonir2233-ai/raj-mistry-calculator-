@@ -11,7 +11,7 @@
 body{margin:0;background:#edf3fc;font-family:Arial,sans-serif;color:#142c50}
 header{background:linear-gradient(130deg,#061b43,#0756a5);color:white;padding:20px 15px;border-bottom:5px solid #ffc928;border-radius:0 0 25px 25px}
 .brand{display:flex;align-items:center;gap:12px}
-.logo{width:65px;height:65px;border:3px solid #ffc928;border-radius:18px;display:grid;place-items:center;font-size:35px;background:#fff;color:#0756a5}
+.logo{width:65px;height:65px;border:3px solid #ffc928;border-radius:18px;display:grid;place-items:center;font-size:35px;background:white}
 header h2{margin:0;font-size:21px}
 header p{margin:7px 0 0;color:#ffdf54;font-size:13px}
 .hero{margin:15px;padding:22px 15px;border-radius:20px;background:linear-gradient(120deg,#0756bd,#092a6a);color:white;text-align:center;box-shadow:0 5px 14px #9ab5d7}
@@ -34,10 +34,10 @@ header p{margin:7px 0 0;color:#ffdf54;font-size:13px}
 label{display:block;font-weight:bold;font-size:14px;margin:13px 0 5px}
 input,select{width:100%;padding:13px;border:1px solid #c7d3e2;border-radius:10px;background:#f8fbff;font-size:16px;color:#142c50}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.calcbtn,.backbtn{width:100%;padding:14px;border:0;border-radius:11px;font-size:16px;font-weight:bold;color:white;margin-top:17px;background:#0756b5}
+.calcbtn,.backbtn,.clearbtn{width:100%;padding:14px;border:0;border-radius:11px;font-size:16px;font-weight:bold;color:white;margin-top:12px;background:#0756b5}
+.clearbtn{background:#dc3545}
 .backbtn{background:#52677e}
 .result{background:#eaf5ff;border-left:4px solid #0874ec;padding:14px;border-radius:10px;margin-top:15px;line-height:1.9;overflow-wrap:anywhere}
-.result b{color:#0756a5}
 .summary{background:linear-gradient(120deg,#082c62,#0874c9);color:white;border-radius:17px;padding:18px;margin-top:18px}
 .summary h3{margin-top:0}
 footer{text-align:center;padding:22px;color:#61758c;font-size:13px}
@@ -117,8 +117,6 @@ footer{text-align:center;padding:22px;color:#61758c;font-size:13px}
 </select>
 </div>
 </div>
-<div class="row2">
-<div>
 <label>রডের স্পেসিং (ইঞ্চি)</label>
 <select id="spacing">
 <option value="4">৪ ইঞ্চি</option>
@@ -128,13 +126,9 @@ footer{text-align:center;padding:22px;color:#61758c;font-size:13px}
 <option value="10">১০ ইঞ্চি</option>
 <option value="12">১২ ইঞ্চি</option>
 </select>
-</div>
-<div>
-<label>অন্যান্য রডের সংখ্যা (প্রতি ইউনিট)</label>
-<input id="bars" type="number" min="0" value="0">
-</div>
-</div>
+
 <button class="calcbtn" onclick="calculate()">হিসাব করুন</button>
+<button class="clearbtn" onclick="clearForm()">🗑️ ক্লিয়ার / মুছুন</button>
 <div id="result" class="result">মাপ লিখে হিসাব করুন।</div>
 <button class="backbtn" onclick="showHome()">🏠 হোম পেজে ফিরে যান</button>
 </div>
@@ -152,7 +146,14 @@ footer{text-align:center;padding:22px;color:#61758c;font-size:13px}
 
 <script>
 let current='roof';
-let names={roof:'ছাদের হিসাব',stairs:'সিঁড়ির হিসাব',footing:'ফুটিংয়ের হিসাব',column:'কলামের হিসাব',beam:'বিমের হিসাব',lintel:'লিন্টারের হিসাব'};
+let names={
+roof:'ছাদের হিসাব',
+stairs:'সিঁড়ির হিসাব',
+footing:'ফুটিংয়ের হিসাব',
+column:'কলামের হিসাব',
+beam:'বিমের হিসাব',
+lintel:'লিন্টারের হিসাব'
+};
 let saved={};
 
 function openPage(id,title){
@@ -168,11 +169,22 @@ document.getElementById('result').innerHTML='মাপ লিখে হিসা
 }
 window.scrollTo(0,0);
 }
+
 function showHome(){
 document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
 document.getElementById('home').classList.add('active');
 window.scrollTo(0,0);
 }
+
+function clearForm(){
+document.getElementById('length').value='';
+document.getElementById('width').value='';
+document.getElementById('depth').value='';
+document.getElementById('count').value='1';
+document.getElementById('result').innerHTML='সব মাপ মুছে ফেলা হয়েছে।';
+delete saved[current];
+}
+
 function calculate(){
 let unit=document.getElementById('unit').value;
 let L=Number(document.getElementById('length').value);
@@ -181,14 +193,22 @@ let D=Number(document.getElementById('depth').value);
 let n=Number(document.getElementById('count').value);
 let dia=Number(document.getElementById('dia').value);
 let spacing=Number(document.getElementById('spacing').value);
-let bars=Number(document.getElementById('bars').value)||0;
-if(!L||!W||!D||!n||L<0||W<0||D<0||n<1){
-alert('সব মাপ ও সংখ্যা সঠিকভাবে লিখুন');return;
+
+if(!L||!W||!D||!n||L<=0||W<=0||D<=0||n<1){
+alert('সব মাপ ও সংখ্যা সঠিকভাবে লিখুন');
+return;
 }
+
 let l=L,w=W,d=D;
-if(unit==='ft'){l*=0.3048;w*=0.3048;d*=0.3048;}
+if(unit==='ft'){
+l*=0.3048;
+w*=0.3048;
+d*=0.3048;
+}
+
 let m3=l*w*d*n;
 let cft=m3*35.3147;
+
 let ratios=document.getElementById('ratio').value.split(',').map(Number);
 let total=ratios.reduce((a,b)=>a+b,0);
 let dry=m3*1.54;
@@ -196,21 +216,23 @@ let cementM3=dry*ratios[0]/total;
 let sandM3=dry*ratios[1]/total;
 let stoneM3=dry*ratios[2]/total;
 let bags=cementM3/0.0347;
+
 let resultVolume=unit==='ft'?cft.toFixed(2)+' ঘনফুট':m3.toFixed(3)+' ঘনমিটার';
 let sand=unit==='ft'?(sandM3*35.3147).toFixed(2)+' ঘনফুট':sandM3.toFixed(3)+' ঘনমিটার';
 let stone=unit==='ft'?(stoneM3*35.3147).toFixed(2)+' ঘনফুট':stoneM3.toFixed(3)+' ঘনমিটার';
 
-// দুই দিকের স্পেসিং ধরে প্রাথমিক রডের গ্রিড হিসাব
+// দুই পাশ থেকে ২ ইঞ্চি কভার বাদ দিয়ে প্রাথমিক গ্রিড হিসাব
+let cover=0.0508;
+let netL=Math.max(0,l-2*cover);
+let netW=Math.max(0,w-2*cover);
 let gap=spacing*0.0254;
-let pieces1=Math.ceil(w/gap)+1;
-let pieces2=Math.ceil(l/gap)+1;
-let totalLength=(pieces1*l+pieces2*w)*n;
-let extraLength=bars*(unit==='ft'?L*0.3048:L===0?0:l)*n;
-let rodLength=totalLength+extraLength;
+
+let pieces1=Math.ceil(netW/gap)+1;
+let pieces2=Math.ceil(netL/gap)+1;
+let totalLength=(pieces1*netL+pieces2*netW)*n;
 let kgPerM=dia*dia/162;
-let rodKg=rodLength*kgPerM;
-let pieces= Math.ceil(rodLength/12);
-let displayPieces=unit==='ft'?Math.ceil(rodLength/12):Math.ceil(rodLength/12.192);
+let rodKg=totalLength*kgPerM;
+let rodPieces=Math.ceil(totalLength/12);
 
 let html='<b>হিসাবের ফলাফল</b><br>'+
 'মোট সংখ্যা: '+n+' টি<br>'+
@@ -221,20 +243,39 @@ let html='<b>হিসাবের ফলাফল</b><br>'+
 'রডের সাইজ: '+dia+' মিমি<br>'+
 'স্পেসিং: '+spacing+' ইঞ্চি<br>'+
 'গ্রিড রডের আনুমানিক পিস: '+(pieces1+pieces2)*n+' টি<br>'+
-'মোট রডের আনুমানিক দৈর্ঘ্য: '+rodLength.toFixed(2)+' মিটার<br>'+
+'১২ মিটার রডের আনুমানিক সংখ্যা: '+rodPieces+' টি<br>'+
 'রডের আনুমানিক ওজন: '+rodKg.toFixed(2)+' কেজি<br>'+
-'<small>রডের পিস ও ওজন প্রাথমিক গ্রিড অনুমান। ল্যাপ, হুক, কাটিং, কভার ও প্রকৃত রডের নকশা এতে অন্তর্ভুক্ত নয়।</small>';
+'<small>রডের হিসাবে দুই পাশে ২ ইঞ্চি কভার ধরে প্রাথমিক গ্রিড হিসাব করা হয়েছে। ল্যাপ, হুক, অতিরিক্ত রড, কাটিং ও প্রকৃত নকশা অন্তর্ভুক্ত নয়।</small>';
+
 document.getElementById('result').innerHTML=html;
-saved[current]={name:names[current],volume:m3,bags:bags,sand:sandM3,stone:stoneM3,rod:rodKg,count:n};
+
+saved[current]={
+name:names[current],
+volume:m3,
+bags:bags,
+sand:sandM3,
+stone:stoneM3,
+rod:rodKg,
+count:n
+};
 }
+
 function showSummary(){
 let keys=Object.keys(saved);
-if(!keys.length){document.getElementById('summaryResult').innerHTML='এখনো কোনো হিসাব করা হয়নি।';return;}
+if(!keys.length){
+document.getElementById('summaryResult').innerHTML='এখনো কোনো হিসাব করা হয়নি।';
+return;
+}
 let v=0,b=0,s=0,st=0,r=0;
 let html='';
 keys.forEach(k=>{
-let x=saved[k];v+=x.volume;b+=x.bags;s+=x.sand;st+=x.stone;r+=x.rod;
-html+= '<p><b>'+x.name+'</b><br>সংখ্যা: '+x.count+' টি | কংক্রিট: '+x.volume.toFixed(3)+' ঘনমিটার | রড: '+x.rod.toFixed(2)+' কেজি</p>';
+let x=saved[k];
+v+=x.volume;
+b+=x.bags;
+s+=x.sand;
+st+=x.stone;
+r+=x.rod;
+html+='<p><b>'+x.name+'</b><br>সংখ্যা: '+x.count+' টি | কংক্রিট: '+x.volume.toFixed(3)+' ঘনমিটার | রড: '+x.rod.toFixed(2)+' কেজি</p>';
 });
 html+='<hr><b>সর্বমোট হিসাব</b><br>'+
 'কংক্রিট: '+v.toFixed(3)+' ঘনমিটার ('+(v*35.3147).toFixed(2)+' ঘনফুট)<br>'+
