@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#171717">
+  <meta name="description" content="রাজমিস্ত্রির নির্মাণ কাজের পরিমাণ নির্ণয়ের ক্যালকুলেটর">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>রাজমিস্ত্রির হিসাব ক্যালকুলেটর</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand-icon">🏗️</div>
+  <div><h1>রাজমিস্ত্রির হিসাব</h1><p>RAJ MISTRY CALCULATOR</p></div>
+  <button id="installBtn" class="install hidden">ইনস্টল</button>
+</header>
+
+<main>
+  <section class="login panel">
+    <div><b>ব্যবহারকারী লগইন</b><p id="loginStatus">প্রথমবার অনলাইনে Google লগইন চালু করতে Firebase সেটআপ প্রয়োজন।</p></div>
+    <button id="googleBtn" class="google" disabled>Google দিয়ে লগইন (সেটআপ বাকি)</button>
+  </section>
+
+  <section class="panel">
+    <div class="section-head"><h2>হিসাবের ধরন</h2><span class="offline" id="connection">● সংযোগ পরীক্ষা</span></div>
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-type="footing">ফুটিং</button>
+      <button class="tab" data-type="column">পিলার</button>
+      <button class="tab" data-type="beam">বিম</button>
+      <button class="tab" data-type="slab">ছাদ</button>
+      <button class="tab" data-type="masonry">গাঁথুনি</button>
+      <button class="tab" data-type="plaster">প্লাস্টার</button>
+    </div>
+    <div class="notice" id="typeNote">ফুটিংয়ের দৈর্ঘ্য, প্রস্থ ও পুরুত্ব দিন।</div>
+    <div class="grid">
+      <label>দৈর্ঘ্য <div class="unit"><input id="length" type="number" min="0" step="any" value="6"><select id="lengthUnit"><option value="ft">ফুট</option><option value="m">মিটার</option></select></div></label>
+      <label>প্রস্থ <div class="unit"><input id="width" type="number" min="0" step="any" value="6"><select id="widthUnit"><option value="ft">ফুট</option><option value="m">মিটার</option></select></div></label>
+      <label id="heightLabel">উচ্চতা / পুরুত্ব <div class="unit"><input id="height" type="number" min="0" step="any" value="1"><select id="heightUnit"><option value="ft">ফুট</option><option value="m">মিটার</option></select></div></label>
+      <label id="countLabel">একই মাপের সংখ্যা <input id="count" type="number" min="1" step="1" value="1"></label>
+    </div>
+
+    <div class="subhead">কংক্রিট / মর্টারের অনুপাত</div>
+    <div class="grid ratios">
+      <label>সিমেন্ট <input id="cementRatio" type="number" min="0" step="any" value="1"></label>
+      <label>বালু <input id="sandRatio" type="number" min="0" step="any" value="2"></label>
+      <label>পাথর / খোয়া <input id="stoneRatio" type="number" min="0" step="any" value="4"></label>
+    </div>
+    <label class="check"><input id="useStone" type="checkbox" checked> পাথর / খোয়া ব্যবহার হবে</label>
+
+    <div class="subhead">রডের হিসাব (ঐচ্ছিক)</div>
+    <div class="grid">
+      <label>রডের ব্যাস (মিমি)<input id="dia" type="number" min="0" step="any" value="12"></label>
+      <label>রডের ব্যবধান (ইঞ্চি)<input id="spacing" type="number" min="0" step="any" value="6"></label>
+      <label>কভার (মিমি)<input id="cover" type="number" min="0" step="any" value="50"></label>
+      <label>অতিরিক্ত / অপচয় (%)<input id="waste" type="number" min="0" step="any" value="5"></label>
+    </div>
+    <div class="actions">
+      <button id="calculate" class="primary">হিসাব করুন</button>
+      <button id="clear" class="secondary">ক্লিয়ার</button>
+      <button id="save" class="secondary">প্রজেক্টে সংরক্ষণ</button>
+    </div>
+  </section>
+
+  <section class="panel results" id="results">
+    <h2>হিসাবের ফলাফল</h2>
+    <p class="empty">মাপ দিয়ে “হিসাব করুন” চাপুন।</p>
+  </section>
+
+  <section class="panel">
+    <h2>প্রজেক্ট ফাইল</h2>
+    <p class="muted">এই ফোনে সংরক্ষিত হিসাবগুলো এখানে থাকবে। ইন্টারনেট ছাড়াও দেখা যাবে।</p>
+    <div id="projects" class="projects"><p class="empty">এখনো কোনো হিসাব সংরক্ষণ করা হয়নি।</p></div>
+  </section>
+
+  <footer class="panel footer">
+    <b>প্রস্তুতকারক: মোঃ মনিরুল ইসলাম</b>
+    <p>মাটিরাঙা / খাগড়াছড়ি</p>
+    <p>Gmail: <a href="mailto:kmmonir2233@gmail.com">kmmonir2233@gmail.com</a></p>
+    <p>মোবাইল: <a href="tel:01690036503">01690036503</a></p>
+    <small>নির্মাণের পরিমাণ নির্ণয়ের সহায়ক। কাঠামোগত ডিজাইন ও রডের চূড়ান্ত বিবরণ প্রকৌশলীর নকশা অনুযায়ী যাচাই করুন।</small>
+  </footer>
+</main>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
