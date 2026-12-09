@@ -3,260 +3,278 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>রাজমিস্ত্রি ক্যালকুলেটর</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#eef3f8;color:#172b45}
-header{background:#07366b;color:white;padding:18px;text-align:center}
-header h2{margin:0}
-nav{display:flex;flex-wrap:wrap;gap:7px;padding:10px;background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 6px #bbb}
-nav button{flex:1 1 28%;padding:11px 5px;border:0;border-radius:8px;background:#e1edfa;color:#07366b;font-weight:bold}
-nav button.active{background:#0874c9;color:white}
-main{padding:12px;max-width:650px;margin:auto}
-.page{display:none}
-.page.active{display:block}
-.card{background:white;border-radius:13px;padding:16px;margin:10px 0;box-shadow:0 2px 8px #ccd5df}
-h3{color:#07549b;margin-top:5px}
-input,select{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #b8c7d8;border-radius:8px;font-size:16px;background:white}
-label{font-weight:bold;font-size:14px}
-button.action{width:100%;padding:13px;border:0;border-radius:9px;background:#0874c9;color:white;font-size:16px;font-weight:bold;margin-top:8px}
-button.clear{background:#66788a}
-.result{background:#e8f5eb;border-radius:10px;padding:13px;margin-top:12px;line-height:1.8;white-space:pre-line}
-.homegrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.homegrid button{padding:20px 8px;border:0;border-radius:12px;background:#0874c9;color:white;font-size:17px;font-weight:bold}
-footer{background:#082c50;color:white;text-align:center;padding:16px;margin-top:20px;line-height:1.9}
+body{margin:0;background:#edf3f8;color:#17304b;font-family:Arial,sans-serif}
+header{background:#07366b;color:white;text-align:center;padding:18px}
+nav{display:flex;flex-wrap:wrap;gap:6px;background:white;padding:8px;position:sticky;top:0;z-index:2}
+nav button{flex:1 1 28%;border:0;border-radius:7px;padding:11px;background:#e2edfa;color:#07366b;font-weight:bold}
+main{max-width:650px;margin:auto;padding:10px}
+.page{display:none}.page.active{display:block}
+.card{background:white;padding:15px;border-radius:12px;margin:10px 0;box-shadow:0 2px 6px #ccd5df}
+h3{color:#07549b}
+label{display:block;font-weight:bold;font-size:14px;margin-top:9px}
+input,select{width:100%;padding:12px;border:1px solid #bac9d8;border-radius:8px;font-size:16px;margin-top:5px}
+.action{width:100%;padding:13px;border:0;border-radius:8px;background:#0874c9;color:white;font-weight:bold;font-size:16px;margin-top:10px}
+.clear{background:#c33}.home{background:#66788a}
+.result{background:#e9f5eb;padding:12px;border-radius:8px;margin-top:12px;white-space:pre-line;line-height:1.8}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid button{padding:20px 5px;background:#0874c9;color:white;border:0;border-radius:10px;font-size:16px;font-weight:bold}
+footer{background:#082c50;color:white;text-align:center;padding:15px;margin-top:20px;line-height:2}
 footer a{color:#ffdf65}
-.small{font-size:13px;color:#60758b}
 </style>
 </head>
 <body>
-
 <header>
 <h2>🏗️ রাজমিস্ত্রি ক্যালকুলেটর</h2>
-<p>নির্মাণ কাজের হিসাব সহজেই করুন</p>
+নির্মাণ কাজের সহজ হিসাব
 </header>
 
-<nav id="nav">
-<button class="active" onclick="showPage('home',this)">হোম</button>
-<button onclick="showPage('roof',this)">ছাদ</button>
-<button onclick="showPage('stairs',this)">সিঁড়ি</button>
-<button onclick="showPage('footing',this)">ফুটিং</button>
-<button onclick="showPage('column',this)">কলাম</button>
-<button onclick="showPage('beam',this)">বিম</button>
-<button onclick="showPage('ratio',this)">রেশিও</button>
-<button onclick="showPage('owner',this)">মালিক পরিচিতি</button>
+<nav>
+<button onclick="go('home')">🏠 হোম</button>
+<button onclick="go('roof')">ছাদ</button>
+<button onclick="go('rod')">রড</button>
+<button onclick="go('footing')">ফুটিং</button>
+<button onclick="go('column')">পিলার</button>
+<button onclick="go('beam')">বিম</button>
+<button onclick="go('stairs')">সিঁড়ি</button>
+<button onclick="go('ratio')">রেশিও</button>
+<button onclick="go('owner')">মালিক</button>
 </nav>
 
 <main>
 
 <section id="home" class="page active">
 <div class="card">
-<h3>স্বাগতম</h3>
-<p>আপনার নির্মাণ কাজের হিসাব করতে নিচের বিভাগ নির্বাচন করুন।</p>
-<div class="homegrid">
-<button onclick="go('roof')">🏠 ছাদের হিসাব</button>
-<button onclick="go('stairs')">🪜 সিঁড়ির হিসাব</button>
-<button onclick="go('footing')">🧱 ফুটিং হিসাব</button>
-<button onclick="go('column')">🏢 কলাম হিসাব</button>
-<button onclick="go('beam')">📏 বিমের হিসাব</button>
-<button onclick="go('ratio')">⚖️ রেশিও হিসাব</button>
+<h3>হিসাবের বিভাগ নির্বাচন করুন</h3>
+<div class="grid">
+<button onclick="go('roof')">🏠 ছাদ</button>
+<button onclick="go('rod')">🔩 রড</button>
+<button onclick="go('footing')">🧱 ফুটিং</button>
+<button onclick="go('column')">🏢 পিলার</button>
+<button onclick="go('beam')">📏 বিম</button>
+<button onclick="go('stairs')">🪜 সিঁড়ি</button>
+<button onclick="go('ratio')">⚖️ রেশিও</button>
 <button onclick="go('owner')">👤 মালিক পরিচিতি</button>
 </div>
 </div>
 <div class="card">
-<h3>ব্যবহারের নিয়ম</h3>
-<p>প্রতিটি হিসাবের ঘরে ফুট এককে মাপ লিখুন। ইঞ্চির মাপ হলে ১২ দিয়ে ভাগ করে ফুটে লিখুন।</p>
-<p class="small">যেমন: ৬ ইঞ্চি = ০.৫ ফুট।</p>
+<h3>মাপের একক</h3>
+<select id="unit">
+<option value="ft">ফুট</option>
+<option value="m">মিটার</option>
+</select>
+<p>সব দৈর্ঘ্যের হিসাব নির্বাচিত এককে লিখুন। ইঞ্চি আলাদা করে দেওয়া ঘরে ইঞ্চিতে লিখুন।</p>
 </div>
 </section>
 
 <section id="roof" class="page">
 <div class="card">
-<h3>🏠 ছাদের ঢালাই হিসাব</h3>
-<label>ছাদের দৈর্ঘ্য (ফুট)</label><input id="rl" type="number" step="any" placeholder="দৈর্ঘ্য">
-<label>ছাদের প্রস্থ (ফুট)</label><input id="rw" type="number" step="any" placeholder="প্রস্থ">
-<label>ছাদের পুরুত্ব (ইঞ্চি)</label><input id="rt" type="number" step="any" value="5">
+<h3>🏠 ছাদের ঢালাই</h3>
+<label>দৈর্ঘ্য</label><input id="rl" type="number">
+<label>প্রস্থ</label><input id="rw" type="number">
+<label>পুরুত্ব (ইঞ্চি)</label><input id="rt" type="number" value="5">
 <label>ছাদের সংখ্যা</label><input id="rc" type="number" value="1">
-<button class="action" onclick="calculate('roof')">হিসাব করুন</button>
-<div id="rresult" class="result">এখানে ফলাফল দেখাবে।</div>
-<button class="action clear" onclick="clearCalc('roof')">মুছে ফেলুন</button>
+<button class="action" onclick="slab()">হিসাব করুন</button>
+<div id="rr" class="result">ফলাফল এখানে দেখাবে।</div>
+<button class="action clear" onclick="clr('roof')">🗑️ ক্লিয়ার</button>
 </div>
 </section>
 
-<section id="stairs" class="page">
+<section id="rod" class="page">
 <div class="card">
-<h3>🪜 সিঁড়ির ঢালাই হিসাব</h3>
-<label>সিঁড়ির প্রস্থ (ফুট)</label><input id="sw" type="number" step="any">
-<label>সিঁড়ির মোট দৈর্ঘ্য (ফুট)</label><input id="sl" type="number" step="any">
-<label>ওয়েস্ট স্ল্যাবের পুরুত্ব (ইঞ্চি)</label><input id="st" type="number" step="any" value="6">
-<label>ধাপের সংখ্যা</label><input id="sn" type="number" value="10">
-<label>প্রতি ধাপের উচ্চতা (ইঞ্চি)</label><input id="sh" type="number" value="6">
-<label>প্রতি ধাপের গভীরতা (ইঞ্চি)</label><input id="sd" type="number" value="10">
-<button class="action" onclick="calculate('stairs')">হিসাব করুন</button>
-<div id="sresult" class="result">এখানে ফলাফল দেখাবে।</div>
-<button class="action clear" onclick="clearCalc('stairs')">মুছে ফেলুন</button>
+<h3>🔩 ছাদের রডের হিসাব</h3>
+<label>দৈর্ঘ্য</label><input id="rdl" type="number">
+<label>প্রস্থ</label><input id="rdw" type="number">
+<label>রডের দূরত্ব (ইঞ্চি)</label><input id="rsp" type="number" value="6">
+<label>রডের ব্যাস (মিলিমিটার)</label>
+<select id="dia">
+<option>8</option><option>10</option><option selected>12</option>
+<option>16</option><option>20</option><option>25</option>
+</select>
+<label>ছাদ/গ্রিড সংখ্যা</label><input id="rnum" type="number" value="1">
+<button class="action" onclick="rodCalc()">রডের হিসাব করুন</button>
+<div id="rodres" class="result">ফলাফল এখানে দেখাবে।</div>
+<button class="action clear" onclick="clr('rod')">🗑️ ক্লিয়ার</button>
+</div>
+<div class="card">
+<h3>পিলার বা কলামের রড</h3>
+<label>পিলারের সংখ্যা</label><input id="pn" type="number" value="1">
+<label>প্রতি পিলারে লম্বা রড সংখ্যা</label><input id="pr" type="number" value="6">
+<label>প্রতি রডের দৈর্ঘ্য (নির্বাচিত একক)</label><input id="pl" type="number">
+<label>রডের ব্যাস (মিমি)</label><input id="pd" type="number" value="16">
+<button class="action" onclick="pillarRod()">পিলারের রড হিসাব</button>
+<div id="pres" class="result">ফলাফল এখানে দেখাবে।</div>
+<button class="action clear" onclick="clr('rod')">🗑️ ক্লিয়ার</button>
 </div>
 </section>
 
 <section id="footing" class="page">
 <div class="card">
-<h3>🧱 ফুটিং হিসাব</h3>
-<label>দৈর্ঘ্য (ফুট)</label><input id="fl" type="number" step="any">
-<label>প্রস্থ (ফুট)</label><input id="fw" type="number" step="any">
-<label>পুরুত্ব/উচ্চতা (ফুট)</label><input id="fh" type="number" step="any">
+<h3>🧱 ফুটিংয়ের হিসাব</h3>
+<label>দৈর্ঘ্য</label><input id="fl" type="number">
+<label>প্রস্থ</label><input id="fw" type="number">
+<label>পুরুত্ব (নির্বাচিত একক)</label><input id="fh" type="number">
 <label>ফুটিং সংখ্যা</label><input id="fc" type="number" value="1">
-<button class="action" onclick="calculate('footing')">হিসাব করুন</button>
-<div id="fresult" class="result">এখানে ফলাফল দেখাবে।</div>
-<button class="action clear" onclick="clearCalc('footing')">মুছে ফেলুন</button>
+<button class="action" onclick="volumeCalc('footing')">হিসাব করুন</button>
+<div id="fr" class="result">ফলাফল এখানে দেখাবে।</div>
+<button class="action clear" onclick="clr('footing')">🗑️ ক্লিয়ার</button>
 </div>
 </section>
 
 <section id="column" class="page">
 <div class="card">
-<h3>🏢 কলামের হিসাব</h3>
-<label>কলামের দৈর্ঘ্য (ইঞ্চি)</label><input id="cl" type="number" step="any">
-<label>কলামের প্রস্থ (ইঞ্চি)</label><input id="cw" type="number" step="any">
-<label>কলামের উচ্চতা (ফুট)</label><input id="ch" type="number" step="any">
-<label>কলাম সংখ্যা</label><input id="cc" type="number" value="1">
-<button class="action" onclick="calculate('column')">হিসাব করুন</button>
-<div id="cresult" class="result">এখানে ফলাফল দেখাবে।</div>
-<button class="action clear" onclick="clearCalc('column')">মুছে ফেলুন</button>
+<h3>🏢 পিলার / কলামের হিসাব</h3>
+<label>প্রস্থ (ইঞ্চি)</label><input id="cw" type="number">
+<label>দৈর্ঘ্য (ইঞ্চি)</label><input id="cl" type="number">
+<label>উচ্চতা (নির্বাচিত একক)</label><input id="ch" type="number">
+<label>পিলারের সংখ্যা</label><input id="cc" type="number" value="1">
+<button class="action" onclick="volumeCalc('column')">হিসাব করুন</button>
+<div id="cr" class="result">ফলাফল এখানে দেখাবে।</div>
+<button class="action clear" onclick="clr('column')">🗑️ ক্লিয়ার</button>
 </div>
 </section>
 
 <section id="beam" class="page">
 <div class="card">
 <h3>📏 বিমের হিসাব</h3>
-<label>বিমের প্রস্থ (ইঞ্চি)</label><input id="bl" type="number" step="any">
-<label>বিমের উচ্চতা (ইঞ্চি)</label><input id="bh" type="number" step="any">
-<label>বিমের দৈর্ঘ্য (ফুট)</label><input id="bw" type="number" step="any">
-<label>বিম সংখ্যা</label><input id="bc" type="number" value="1">
-<button class="action" onclick="calculate('beam')">হিসাব করুন</button>
-<div id="bresult" class="result">এখানে ফলাফল দেখাবে।</div>
-<button class="action clear" onclick="clearCalc('beam')">মুছে ফেলুন</button>
+<label>প্রস্থ (ইঞ্চি)</label><input id="bw" type="number">
+<label>উচ্চতা (ইঞ্চি)</label><input id="bh" type="number">
+<label>দৈর্ঘ্য (নির্বাচিত একক)</label><input id="bl" type="number">
+<label>বিমের সংখ্যা</label><input id="bc" type="number" value="1">
+<button class="action" onclick="volumeCalc('beam')">হিসাব করুন</button>
+<div id="br" class="result">ফলাফল এখানে দেখাবে।</div>
+<button class="action clear" onclick="clr('beam')">🗑️ ক্লিয়ার</button>
+</div>
+</section>
+
+<section id="stairs" class="page">
+<div class="card">
+<h3>🪜 সিঁড়ির হিসাব</h3>
+<label>সিঁড়ির প্রস্থ</label><input id="sw" type="number">
+<label>সিঁড়ির দৈর্ঘ্য</label><input id="ss" type="number">
+<label>পুরুত্ব (ইঞ্চি)</label><input id="st" type="number" value="6">
+<label>ধাপ সংখ্যা</label><input id="sn" type="number">
+<label>প্রতি ধাপের উচ্চতা (ইঞ্চি)</label><input id="sh" type="number" value="6">
+<label>প্রতি ধাপের গভীরতা (ইঞ্চি)</label><input id="sd" type="number" value="10">
+<button class="action" onclick="stairCalc()">হিসাব করুন</button>
+<div id="sr" class="result">ফলাফল এখানে দেখাবে।</div>
+<button class="action clear" onclick="clr('stairs')">🗑️ ক্লিয়ার</button>
 </div>
 </section>
 
 <section id="ratio" class="page">
 <div class="card">
-<h3>⚖️ কংক্রিট রেশিও ও মালামালের হিসাব</h3>
-<label>কংক্রিটের মোট পরিমাণ (ঘনফুট)</label>
-<input id="volume" type="number" step="any" placeholder="যেমন 100">
-<label>সিমেন্টের অনুপাত</label><input id="cementRatio" type="number" value="1" step="any">
-<label>বালুর অনুপাত</label><input id="sandRatio" type="number" value="2" step="any">
-<label>পাথরের অনুপাত</label><input id="stoneRatio" type="number" value="4" step="any">
-<label>এক বস্তা সিমেন্টের ওজন (কেজি)</label><input id="bagWeight" type="number" value="50">
-<label>শুকনো মালামালের গুণক</label><input id="dryFactor" type="number" value="1.54" step="any">
-<button class="action" onclick="ratioCalc()">মালামালের হিসাব করুন</button>
-<div id="ratioResult" class="result">এখানে ফলাফল দেখাবে।</div>
-<button class="action clear" onclick="clearCalc('ratio')">মুছে ফেলুন</button>
+<h3>⚖️ সিমেন্ট, বালু ও পাথর</h3>
+<label>কংক্রিটের পরিমাণ (ঘনফুট)</label><input id="vol" type="number">
+<label>সিমেন্টের অনুপাত</label><input id="a" type="number" value="1">
+<label>বালুর অনুপাত</label><input id="b" type="number" value="2">
+<label>পাথরের অনুপাত</label><input id="c" type="number" value="4">
+<label>শুকনো মালামালের গুণক</label><input id="dry" type="number" value="1.54">
+<button class="action" onclick="ratioCalc()">হিসাব করুন</button>
+<div id="ratior" class="result">ফলাফল এখানে দেখাবে।</div>
+<button class="action clear" onclick="clr('ratio')">🗑️ ক্লিয়ার</button>
 </div>
 <div class="card">
 <h3>🧺 টুকরির হিসাব</h3>
-<label>বালুর পরিমাণ (ঘনফুট)</label><input id="sandCft" type="number" step="any">
-<label>এক টুকরিতে বালু কত ঘনফুট ধরে?</label><input id="sandBasket" type="number" step="any" placeholder="নিজের মাপ লিখুন">
-<label>পাথরের পরিমাণ (ঘনফুট)</label><input id="stoneCft" type="number" step="any">
-<label>এক টুকরিতে পাথর কত ঘনফুট ধরে?</label><input id="stoneBasket" type="number" step="any" placeholder="নিজের মাপ লিখুন">
-<button class="action" onclick="basketCalc()">টুকরির সংখ্যা বের করুন</button>
-<div id="basketResult" class="result">এখানে ফলাফল দেখাবে।</div>
+<label>বালু (ঘনফুট)</label><input id="sand" type="number">
+<label>এক টুকরি বালুর মাপ (ঘনফুট)</label><input id="sb" type="number">
+<label>পাথর (ঘনফুট)</label><input id="stone" type="number">
+<label>এক টুকরি পাথরের মাপ (ঘনফুট)</label><input id="tb" type="number">
+<button class="action" onclick="basketCalc()">হিসাব করুন</button>
+<div id="basketres" class="result">ফলাফল এখানে দেখাবে।</div>
+<button class="action clear" onclick="clr('ratio')">🗑️ ক্লিয়ার</button>
 </div>
 </section>
 
 <section id="owner" class="page">
 <div class="card">
-<h3>👤 অ্যাপের মালিকের পরিচিতি</h3>
+<h3>👤 অ্যাপের মালিক</h3>
 <h2>মোঃ মনিরুল ইসলাম</h2>
-<p>📍 জেলা: খাগড়াছড়ি</p>
-<p>🏠 উপজেলা: মাটিরাঙা</p>
-<p>📧 Gmail: kmmonir2233@gmail.com</p>
-<p>📱 মোবাইল: 01690036503</p>
-<a class="action" style="display:block;text-align:center;text-decoration:none" href="tel:01690036503">📞 ফোন করুন</a>
-<a class="action" style="display:block;text-align:center;text-decoration:none;background:#25D366" href="https://wa.me/8801690036503">🟢 WhatsApp</a>
-<a class="action" style="display:block;text-align:center;text-decoration:none;background:#0874c9" href="https://imo.im/">💬 Imo</a>
-<a class="action" style="display:block;text-align:center;text-decoration:none;background:#e62117" href="https://www.youtube.com/@mynicetv323">▶ YouTube চ্যানেল</a>
-<a class="action" style="display:block;text-align:center;text-decoration:none;background:#1877F2" href="https://www.facebook.com/hdmonir24">📘 Facebook</a>
-<a class="action" style="display:block;text-align:center;text-decoration:none;background:#66788a" href="mailto:kmmonir2233@gmail.com">✉️ ইমেইল পাঠান</a>
+<p>জেলা: খাগড়াছড়ি</p>
+<p>উপজেলা: মাটিরাঙা</p>
+<p>ফোন: 01690036503</p>
+<p>Gmail: kmmonir2233@gmail.com</p>
+<a class="action" style="display:block;text-align:center;text-decoration:none" href="tel:01690036503">📞 ফোন</a>
+<a class="action" style="display:block;text-align:center;text-decoration:none;background:#25D366" href="https://wa.me/8801690036503">WhatsApp</a>
+<a class="action" style="display:block;text-align:center;text-decoration:none" href="https://imo.im/">Imo</a>
+<a class="action" style="display:block;text-align:center;text-decoration:none;background:#e62117" href="https://www.youtube.com/@mynicetv323">YouTube</a>
+<a class="action" style="display:block;text-align:center;text-decoration:none;background:#1877F2" href="https://www.facebook.com/hdmonir24">Facebook</a>
+<a class="action" style="display:block;text-align:center;text-decoration:none;background:#66788a" href="mailto:kmmonir2233@gmail.com">ইমেইল পাঠান</a>
 </div>
 </section>
-
 </main>
 
 <footer>
-<strong>যোগাযোগ</strong><br>
-📞 <a href="tel:01690036503">01690036503</a><br>
-📧 <a href="mailto:kmmonir2233@gmail.com">kmmonir2233@gmail.com</a><br>
-© রাজমিস্ত্রি ক্যালকুলেটর
+যোগাযোগ: <a href="tel:01690036503">01690036503</a><br>
+Gmail: <a href="mailto:kmmonir2233@gmail.com">kmmonir2233@gmail.com</a><br>
+রাজমিস্ত্রি ক্যালকুলেটর
 </footer>
 
 <script>
-function showPage(id,btn){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+function go(id){
+ document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
  document.getElementById(id).classList.add('active');
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
- if(btn)btn.classList.add('active');
  window.scrollTo(0,0);
 }
-function go(id){
- const buttons=[...document.querySelectorAll('nav button')];
- const b=buttons.find(x=>x.getAttribute('onclick').includes("'"+id+"'"));
- showPage(id,b);
+function v(id){return Number(document.getElementById(id).value)||0}
+function factor(){return document.getElementById('unit').value==='m'?3.28084:1}
+function cubicText(x){
+ return 'কংক্রিট: '+x.toFixed(2)+' ঘনফুট\n'+(x/35.3147).toFixed(3)+' ঘনমিটার\n\n'+materials(x);
 }
-function val(id){return Number(document.getElementById(id).value)||0}
-function materialText(v){
- const dry=v*1.54;
- const cr=val('cementRatio'), sr=val('sandRatio'), tr=val('stoneRatio');
- const total=cr+sr+tr;
- if(total<=0)return 'রেশিও সঠিকভাবে লিখুন।';
- const cement=dry*cr/total;
- const sand=dry*sr/total;
- const stone=dry*tr/total;
- const bags=cement/(val('bagWeight')/1440);
- return 'ভেজা কংক্রিট: '+v.toFixed(2)+' ঘনফুট\nশুকনো মালামাল: '+dry.toFixed(2)+' ঘনফুট\nসিমেন্ট: প্রায় '+bags.toFixed(2)+' বস্তা\nবালু: '+sand.toFixed(2)+' ঘনফুট\nপাথর: '+stone.toFixed(2)+' ঘনফুট';
+function materials(x){
+ let d=x*1.54, a=v('a')||1,b=v('b')||2,c=v('c')||4,t=a+b+c;
+ return 'শুকনো মালামাল: '+d.toFixed(2)+' ঘনফুট\nসিমেন্ট: '+(d*a/t*1440/50).toFixed(2)+' বস্তা\nবালু: '+(d*b/t).toFixed(2)+' ঘনফুট\nপাথর: '+(d*c/t).toFixed(2)+' ঘনফুট';
 }
-function calculate(type){
- let v=0,n=1,name='';
- if(type==='roof'){
-  v=val('rl')*val('rw')*(val('rt')/12);n=val('rc');name='ছাদ';
- }else if(type==='footing'){
-  v=val('fl')*val('fw')*val('fh');n=val('fc');name='ফুটিং';
- }else if(type==='column'){
-  v=(val('cl')/12)*(val('cw')/12)*val('ch');n=val('cc');name='কলাম';
- }else if(type==='beam'){
-  v=(val('bl')/12)*(val('bh')/12)*val('bw');n=val('bc');name='বিম';
- }else if(type==='stairs'){
-  const width=val('sw'), length=val('sl'), thickness=val('st')/12;
-  const steps=val('sn'), rise=val('sh')/12, tread=val('sd')/12;
-  const sloping=Math.sqrt(length*length+(steps*rise)*(steps*rise));
-  v=width*(thickness*sloping+(steps*rise*tread/2));
-  name='সিঁড়ি';
- }
- if(v<=0 || (type!=='stairs' && n<=0)){
-  document.getElementById(type==='roof'?'rresult':type==='stairs'?'sresult':type==='footing'?'fresult':type==='column'?'cresult':'bresult').innerText='সঠিক মাপ লিখুন।';
-  return;
- }
- v*=n;
- const result=name+'-এর মোট কংক্রিট: '+v.toFixed(2)+' ঘনফুট\n\n'+materialText(v);
- const id=type==='roof'?'rresult':type==='stairs'?'sresult':type==='footing'?'fresult':type==='column'?'cresult':'bresult';
- document.getElementById(id).innerText=result;
+function slab(){
+ let f=factor(),x=v('rl')*f*v('rw')*f*v('rt')/12/35.3147*v('rc');
+ document.getElementById('rr').innerText=x>0?cubicText(x*35.3147):'সঠিক মাপ লিখুন';
+}
+function volumeCalc(type){
+ let f=factor(),x=0,n=1;
+ if(type==='footing')x=v('fl')*f*v('fw')*f*v('fh')*f,n=v('fc');
+ if(type==='column')x=v('cl')/12/3.28084*v('cw')/12/3.28084*v('ch')*f,n=v('cc');
+ if(type==='beam')x=v('bw')/12/3.28084*v('bh')/12/3.28084*v('bl')*f,n=v('bc');
+ x*=n;
+ let id=type==='footing'?'fr':type==='column'?'cr':'br';
+ document.getElementById(id).innerText=x>0?cubicText(x*35.3147):'সঠিক মাপ লিখুন';
 }
 function ratioCalc(){
- const v=val('volume');
- if(v<=0){document.getElementById('ratioResult').innerText='কংক্রিটের পরিমাণ লিখুন।';return}
- document.getElementById('ratioResult').innerText=materialText(v);
+ let x=v('vol');
+ if(x<=0){document.getElementById('ratior').innerText='পরিমাণ লিখুন';return}
+ document.getElementById('ratior').innerText=materials(x);
 }
 function basketCalc(){
- const s=val('sandCft'), sb=val('sandBasket');
- const p=val('stoneCft'), pb=val('stoneBasket');
- let out='';
- if(s>0)out+='বালু: '+(sb>0?(s/sb).toFixed(2)+' টুকরি':'টুকরির মাপ লিখুন')+'\n';
- if(p>0)out+='পাথর: '+(pb>0?(p/pb).toFixed(2)+' টুকরি':'টুকরির মাপ লিখুন')+'\n';
- document.getElementById('basketResult').innerText=out||'পরিমাণ লিখুন।';
+ let s=v('sand'),b=v('sb'),p=v('stone'),t=v('tb'),out='';
+ out+='বালু: '+(b>0?(s/b).toFixed(2)+' টুকরি':'টুকরির মাপ লিখুন')+'\n';
+ out+='পাথর: '+(t>0?(p/t).toFixed(2)+' টুকরি':'টুকরির মাপ লিখুন');
+ document.getElementById('basketres').innerText=out;
 }
-function clearCalc(type){
- const section=document.getElementById(type);
- section.querySelectorAll('input').forEach(i=>i.value=i.defaultValue);
- section.querySelectorAll('.result').forEach(r=>r.innerText='এখানে ফলাফল দেখাবে।');
+function rodWeight(d){return d*d/162}
+function rodCalc(){
+ let f=factor(),l=v('rdl')*f,w=v('rdw')*f,s=v('rsp')/12;
+ if(l<=0||w<=0||s<=0){document.getElementById('rodres').innerText='সঠিক মাপ লিখুন';return}
+ let n1=Math.ceil(w/s)+1,n2=Math.ceil(l/s)+1;
+ let pieces=(n1+n2)*v('rnum');
+ let total=(n1*l+n2*w)*v('rnum');
+ let kg=total*rodWeight(v('dia'))/3.28084;
+ document.getElementById('rodres').innerText='প্রস্থ বরাবর রড: '+n1+'\nদৈর্ঘ্য বরাবর রড: '+n2+'\nমোট রডের লাইন: '+pieces+'\nমোট দৈর্ঘ্য: '+total.toFixed(2)+' ফুট\nআনুমানিক ওজন: '+kg.toFixed(2)+' কেজি';
+}
+function pillarRod(){
+ let n=v('pn'),r=v('pr'),l=v('pl')*factor(),d=v('pd');
+ let pieces=n*r,total=pieces*l,kg=total/3.28084*rodWeight(d);
+ document.getElementById('pres').innerText=n>0&&r>0&&l>0?'মোট পিলারের লম্বা রড: '+pieces+' টি\nমোট দৈর্ঘ্য: '+total.toFixed(2)+' ফুট\nআনুমানিক ওজন: '+kg.toFixed(2)+' কেজি':'সঠিক মাপ লিখুন';
+}
+function stairCalc(){
+ let f=factor(),w=v('sw')*f,l=v('ss')*f,t=v('st')/12,steps=v('sn'),h=v('sh')/12,d=v('sd')/12;
+ let x=w*(t*l+steps*h*d/2);
+ document.getElementById('sr').innerText=x>0?cubicText(x*35.3147):'সঠিক মাপ লিখুন';
+}
+function clr(id){
+ document.querySelectorAll('#'+id+' input').forEach(x=>x.value=x.defaultValue);
+ document.querySelectorAll('#'+id+' .result').forEach(x=>x.innerText='ফলাফল এখানে দেখাবে।');
 }
 </script>
 </body>
