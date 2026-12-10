@@ -3,203 +3,86 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#14532d">
-<title>রাজমিস্ত্রি ক্যালকুলেটর</title>
+<meta name="theme-color" content="#123b35">
+<title>বিল্ডিং অল হিসাব</title>
 <style>
-:root{--green:#14532d;--green2:#166534;--bg:#f3f6f3;--card:#fff;--ink:#17231b;--muted:#66736a;--line:#dce5dd;--red:#b42318}
+:root{--g:#123b35;--g2:#1d6658;--gold:#f3bd54;--bg:#f3f6f4;--card:#fff;--ink:#172a26;--muted:#66756f;--line:#dce5e0;--red:#b83b35}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
-header{background:var(--green);color:#fff;padding:17px 15px 14px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0002}
-h1{font-size:21px;margin:0 0 5px}header p{font-size:12px;margin:0;color:#d9eadc}
-.wrap{max-width:760px;margin:auto;padding:12px}
-.toprow{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
-.unitbox,.loginbox{display:flex;gap:7px;align-items:center;font-size:13px}
-select,input,button{font:inherit}
-select,input{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);min-height:43px}
-.unitbox select{width:auto;min-width:110px;padding:8px}
-button{border:0;border-radius:9px;padding:10px 13px;background:var(--green2);color:white;font-weight:650;cursor:pointer}
-button.secondary{background:#e7eee8;color:#173b25}button.danger{background:#fff0ee;color:var(--red)}button:active{transform:scale(.98)}
-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0}
-nav button{background:#e4ece5;color:#24452e;padding:10px 5px;font-size:13px}
-nav button.active{background:var(--green);color:white}
-.card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px;margin:10px 0;box-shadow:0 2px 7px #10201008}
-.card h2{font-size:17px;margin:0 0 12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.field label{display:block;font-size:13px;color:#425248;margin:0 0 5px}.field small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
-.actions{display:flex;gap:8px;margin-top:13px}.actions button{flex:1}
-.result{background:#eff7f0;border:1px solid #d1e5d4;border-radius:11px;padding:12px;margin-top:12px}
-.result h3{margin:0 0 9px;font-size:16px;color:#174b28}
-.rows{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.metric{background:white;border:1px solid #e0e9e1;border-radius:8px;padding:9px}
-.metric span{display:block;font-size:12px;color:var(--muted)}.metric strong{font-size:16px;display:block;margin-top:3px;overflow-wrap:anywhere}
-.note{font-size:12px;color:var(--muted);line-height:1.5}
-.hidden{display:none!important}.full{grid-column:1/-1}
-.summary-item{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:8px 0;font-size:14px}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:20px 8px}
-@media(max-width:420px){.grid{gap:8px}.card{padding:12px}nav button{font-size:12px}.rows{gap:6px}}
+header{background:linear-gradient(135deg,var(--g),var(--g2));color:#fff;padding:20px 14px;text-align:center}.logo{width:54px;height:54px;margin:auto;border:2px solid var(--gold);border-radius:16px;display:grid;place-items:center;font-size:26px;color:var(--gold);font-weight:800}
+h1{font-size:23px;margin:6px 0}.owner{font-size:12px;line-height:1.7;color:#e2efea}
+main{max-width:760px;margin:auto;padding:12px}.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px;margin:11px 0;box-shadow:0 3px 12px #143b3510}
+h2{font-size:18px;margin:0 0 11px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+button{border:0;border-radius:11px;padding:12px;font-weight:700;font-size:14px;background:var(--g2);color:#fff;cursor:pointer}
+.secondary{background:#e7efeb;color:var(--g)}.gold{background:var(--gold);color:#302710}.danger{background:#f9e9e7;color:var(--red)}
+.pagebtn{min-height:68px;text-align:left;display:flex;align-items:center;gap:9px;background:#fff;color:var(--g);border:1px solid var(--line)}
+.pagebtn span:first-child{font-size:22px}.pagebtn small{display:block;color:var(--muted);font-weight:500}
+label{display:block;font-size:13px;font-weight:700;margin:9px 0 5px;color:#344841}
+input,select{width:100%;padding:10px;border:1px solid #cbd8d1;border-radius:9px;background:#fff;color:var(--ink);font:inherit;min-width:0}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.actions button{flex:1}
+.note{font-size:12px;color:var(--muted);line-height:1.6}.result{background:#edf5f0;border:1px solid #d2e5d9;border-radius:11px;padding:12px;margin-top:12px;line-height:1.8;white-space:pre-line}
+.hidden{display:none!important}.topline{display:flex;align-items:center;justify-content:space-between;gap:8px}.fieldrow{display:grid;grid-template-columns:1fr 105px;gap:7px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:15px;line-height:1.7}hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+@media(max-width:420px){.three{grid-template-columns:1fr 1fr}h1{font-size:21px}}
 </style>
 </head>
 <body>
-<header><h1>🏗️ রাজমিস্ত্রি ক্যালকুলেটর</h1><p>ছাদ • ফুটিং • সিঁড়ি • কলাম • বিম • লিন্টার</p></header>
-<div class="wrap">
- <div class="toprow">
-  <div class="unitbox"><b>একক:</b><select id="unit" onchange="unitChanged()"><option value="ft">ফুট (ft)</option><option value="m">মিটার (m)</option></select></div>
-  <div class="loginbox"><button class="secondary" id="loginBtn" onclick="googleLogin()">Google লগইন</button><button class="secondary hidden" id="logoutBtn" onclick="googleLogout()">লগআউট</button></div>
- </div>
- <nav id="nav">
-  <button class="active" data-page="roof" onclick="showPage('roof')">ছাদ</button>
-  <button data-page="footing" onclick="showPage('footing')">ফুটিং</button>
-  <button data-page="stair" onclick="showPage('stair')">সিঁড়ি</button>
-  <button data-page="column" onclick="showPage('column')">কলাম</button>
-  <button data-page="beam" onclick="showPage('beam')">বিম</button>
-  <button data-page="lintel" onclick="showPage('lintel')">লিন্টার</button>
-  <button data-page="summary" onclick="showPage('summary')">মোট হিসাব</button>
-  <button data-page="profile" onclick="showPage('profile')">মালিকের পরিচিতি</button>
- </nav>
- <main id="calculators"></main>
- <section id="summary" class="card hidden">
-  <h2>সকল হিসাবের মোট</h2><div id="summaryBody" class="note">এখনো কোনো হিসাব যোগ করা হয়নি।</div>
-  <div class="actions"><button class="secondary" onclick="showPage('roof')">হিসাবে ফিরুন</button><button class="danger" onclick="clearAll()">সব হিসাব মুছুন</button></div>
- </section>
- <section id="profile" class="card hidden">
-  <h2>অ্যাপ মালিকের পরিচিতি</h2>
-  <div class="summary-item"><span>নাম</span><b>মোঃ মনিরুল ইসলাম</b></div>
-  <div class="summary-item"><span>জেলা</span><b>খাগড়াছড়ি</b></div>
-  <div class="summary-item"><span>উপজেলা</span><b>মাটিরাঙা</b></div>
-  <div class="summary-item"><span>থানা</span><b>মাটিরাঙা</b></div>
-  <div class="summary-item"><span>Gmail</span><b><a href="mailto:kmmonir2233@gmail.com">kmmonir2233@gmail.com</a></b></div>
-  <div class="summary-item"><span>মোবাইল</span><b><a href="tel:01690036503">01690036503</a></b></div>
- </section>
- <footer>হিসাবগুলো আনুমানিক। নির্মাণের আগে প্রকৌশলী/নকশা অনুযায়ী যাচাই করুন।</footer>
+<header><div class="logo">ব</div><h1>বিল্ডিং অল হিসাব</h1>
+<div class="owner">মালিক: মোঃ মনিরুল ইসলাম<br>জেলা: খাগড়াছড়ি | উপজেলা/থানা: মাটিরাঙা<br>Gmail: kmmonir2233@gmail.com | ফোন: ০১৬৯০০৩৬৫০৩</div></header>
+<main>
+<section id="authPanel" class="panel">
+<h2>Google অ্যাকাউন্ট দিয়ে লগইন</h2>
+<p class="note">আপনার Google/Gmail অ্যাকাউন্ট দিয়ে প্রবেশ করুন। প্রথম লগইনের সময় ইন্টারনেট লাগবে। লগইনের পর ক্যালকুলেটরের হিসাব ব্যবহার করা যাবে।</p>
+<button id="googleBtn" style="width:100%">Google দিয়ে লগইন করুন</button>
+<div id="authMsg" class="note" role="status"></div>
+</section>
+<section id="appPanel" class="hidden">
+<div class="panel topline"><div><b id="welcome">স্বাগতম</b><div class="note">হিসাব এই ডিভাইসে সংরক্ষিত হবে।</div></div><button id="logoutBtn" class="danger">লগআউট</button></div>
+<section id="home" class="panel"><h2>হিসাবের বিভাগ</h2><div class="grid" id="pageButtons"></div>
+<hr><h2>আগের হিসাব</h2><div id="savedList" class="note">এখনো কোনো হিসাব সংরক্ষিত নেই।</div></section>
+<section id="calculator" class="panel hidden">
+<button class="secondary" id="backHome">← হোমে ফিরুন</button><h2 id="calcTitle">হিসাব</h2>
+<div class="three">
+<div><label>দৈর্ঘ্য</label><input id="length" type="number" min="0" step="any"><select id="lengthUnit"><option value="ft">ফুট</option><option value="in">ইঞ্চি</option><option value="m">মিটার</option><option value="mm">মিলিমিটার</option></select></div>
+<div><label>প্রস্থ</label><input id="width" type="number" min="0" step="any"><select id="widthUnit"><option value="ft">ফুট</option><option value="in">ইঞ্চি</option><option value="m">মিটার</option><option value="mm">মিলিমিটার</option></select></div>
+<div><label>উচ্চতা/পুরুত্ব</label><input id="height" type="number" min="0" step="any"><select id="heightUnit"><option value="ft">ফুট</option><option value="in">ইঞ্চি</option><option value="m">মিটার</option><option value="mm">মিলিমিটার</option></select></div>
 </div>
-<script>
-const names={roof:"ছাদের হিসাব",footing:"ফুটিংয়ের হিসাব",stair:"সিঁড়ির হিসাব",column:"কলামের হিসাব",beam:"বিমের হিসাব",lintel:"লিন্টারের হিসাব"};
-const records=[];
-let current="roof";
-const el=id=>document.getElementById(id);
-function unit(){return el("unit").value}
-function labelUnit(){return unit()==="ft"?"ফুট":"মিটার"}
-function fmt(n){return Number.isFinite(n)?n.toLocaleString("en-US",{maximumFractionDigits:2}):"0"}
-function toM(v){return unit()==="ft"?v*0.3048:v}
-function fromM(v){return unit()==="ft"?v/0.3048:v}
-function areaVolume(a,b,c,count){return a*b*c*count}
-function pageMarkup(type){
- const isSlab=type==="roof"||type==="stair";
- const dimLabels=isSlab?["দৈর্ঘ্য","প্রস্থ","পুরুত্ব"]:["দৈর্ঘ্য","প্রস্থ","উচ্চতা"];
- const defaultDia=type==="roof"||type==="stair"?10:16;
- return `<section class="card">
- <h2>${names[type]}</h2>
- <div class="grid">
-  <div class="field"><label>${dimLabels[0]} (${labelUnit()})</label><input id="${type}-a" type="number" min="0" step="any" placeholder="যেমন ২০"></div>
-  <div class="field"><label>${dimLabels[1]} (${labelUnit()})</label><input id="${type}-b" type="number" min="0" step="any" placeholder="যেমন ১৫"></div>
-  <div class="field"><label>${dimLabels[2]} (${labelUnit()})</label><input id="${type}-c" type="number" min="0" step="any" placeholder="${isSlab?"যেমন ০.৫":"যেমন ১০"}"></div>
-  <div class="field"><label>কয়টি ${type==="roof"?"ছাদ":type==="stair"?"সিঁড়ি":type==="footing"?"ফুটিং":type==="column"?"কলাম":type==="beam"?"বিম":"লিন্টার"}</label><input id="${type}-count" type="number" min="1" step="1" value="1"></div>
-  <div class="field"><label>রডের সাইজ (মিলি)</label><select id="${type}-dia"><option ${defaultDia===8?"selected":""}>8</option><option ${defaultDia===10?"selected":""}>10</option><option ${defaultDia===12?"selected":""}>12</option><option ${defaultDia===16?"selected":""}>16</option><option>20</option><option>25</option></select></div>
-  <div class="field"><label>রডের ফাঁক (ইঞ্চি)</label><input id="${type}-space" type="number" min="1" step="any" value="6"></div>
-  <div class="field"><label>সিমেন্ট : বালু : পাথর</label><input id="${type}-ratio" value="1:1.5:3"></div>
-  <div class="field"><label>কংক্রিটে অতিরিক্ত শুকনা গুণক</label><input id="${type}-dry" type="number" min="1" step="any" value="1.54"></div>
- </div>
- <p class="note">রডের হিসাবটি আনুমানিক জাল/স্পেসিং ধরে করা হয়। বিম, কলাম, ফুটিংয়ের মূল রড, স্টিরাপ, হুক ও ল্যাপের নকশাগত হিসাব এতে সম্পূর্ণ অন্তর্ভুক্ত নয়।</p>
- <div class="actions"><button onclick="calculate('${type}')">হিসাব করুন</button><button class="danger" onclick="clearPage('${type}')">ক্লিয়ার</button></div>
- <div id="${type}-result"></div>
- </section>`;
-}
-function init(){
- el("calculators").innerHTML=Object.keys(names).map(pageMarkup).join("");
-}
-function showPage(p){
- current=p;
- document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===p));
- el("calculators").classList.toggle("hidden",p==="summary"||p==="profile");
- el("summary").classList.toggle("hidden",p!=="summary");
- el("profile").classList.toggle("hidden",p!=="profile");
- if(p==="summary")renderSummary();
-}
-function unitChanged(){
- // Inputs remain the numbers entered; the selected unit applies to new calculations.
-}
-function calculate(type){
- const get=id=>Number(el(type+"-"+id).value);
- const a=get("a"),b=get("b"),c=get("c"),count=get("count"),dia=get("dia"),space=get("space"),dry=get("dry");
- if(!(a>0&&b>0&&c>0&&count>0&&space>0&&dry>0)){alert("দৈর্ঘ্য, প্রস্থ, উচ্চতা/পুরুত্ব, সংখ্যা ও ফাঁকের সঠিক মান লিখুন।");return}
- const ratio=el(type+"-ratio").value.split(":").map(Number);
- if(ratio.length!==3||ratio.some(x=>!(x>0))){alert("অনুপাত 1:1.5:3 এভাবে লিখুন।");return}
- const vol=areaVolume(a,b,c,count);
- const volM3=unit()==="ft"?vol*0.0283168466:vol;
- const dryM3=volM3*dry;
- const sum=ratio.reduce((x,y)=>x+y,0);
- const cementKg=dryM3*(ratio[0]/sum)*1440;
- const cementBags=cementKg/50;
- const sandM3=dryM3*(ratio[1]/sum);
- const stoneM3=dryM3*(ratio[2]/sum);
- const sandCft=sandM3/0.0283168466,stoneCft=stoneM3/0.0283168466;
- const dimensionA=toM(a),dimensionB=toM(b);
- const spacingM=space*0.0254;
- const barsA=Math.ceil(dimensionA/spacingM)+1;
- const barsB=Math.ceil(dimensionB/spacingM)+1;
- const totalRodM=(barsA*dimensionB+barsB*dimensionA)*count;
- const rodKg=totalRodM*(dia*dia/162);
- const displayVol=unit()==="ft"?vol:volM3;
- const unitText=unit()==="ft"?"ঘনফুট":"ঘনমিটার";
- const sand=unit()==="ft"?sandCft:sandM3;
- const stone=unit()==="ft"?stoneCft:stoneM3;
- const materialUnit=unit()==="ft"?"ঘনফুট":"ঘনমিটার";
- const data={type,volM3,cementBags,sandM3,stoneM3,rodKg,totalRodM};
- records.push(data);
- el(type+"-result").innerHTML=`<div class="result"><h3>হিসাবের ফলাফল</h3><div class="rows">
- <div class="metric"><span>কংক্রিটের পরিমাণ (${unitText})</span><strong>${fmt(displayVol)}</strong></div>
- <div class="metric"><span>রডের আনুমানিক ওজন</span><strong>${fmt(rodKg)} কেজি</strong></div>
- <div class="metric"><span>রডের মোট দৈর্ঘ্য</span><strong>${fmt(unit()==="ft"?totalRodM/0.3048:totalRodM)} ${labelUnit()}</strong></div>
- <div class="metric"><span>সিমেন্ট</span><strong>${fmt(cementBags)} ব্যাগ</strong></div>
- <div class="metric"><span>বালু (${materialUnit})</span><strong>${fmt(sand)}</strong></div>
- <div class="metric"><span>পাথর (${materialUnit})</span><strong>${fmt(stone)}</strong></div>
- <div class="metric"><span>রডের সাইজ</span><strong>${dia} মিলি</strong></div>
- <div class="metric"><span>রডের ফাঁক</span><strong>${fmt(space)} ইঞ্চি</strong></div>
- </div><p class="note">উপকরণের পরিমাণ ১:${ratio.join(":")} অনুপাত এবং শুকনা গুণক ${dry} ধরে। ১ ব্যাগ সিমেন্ট = ৫০ কেজি ধরা হয়েছে।</p>
- <button class="secondary" onclick="showPage('summary')">মোট হিসাবে যোগ হয়েছে — দেখুন</button></div>`;
-}
-function clearPage(type){
- ["a","b","c","count","space"].forEach(k=>el(type+"-"+k).value=k==="count"?"1":k==="space"?"6":"");
- el(type+"-result").innerHTML="";
-}
-function renderSummary(){
- if(!records.length){el("summaryBody").innerHTML="এখনো কোনো হিসাব যোগ করা হয়নি।";return}
- const total=records.reduce((s,r)=>{s.vol+=r.volM3;s.cement+=r.cementBags;s.sand+=r.sandM3;s.stone+=r.stoneM3;s.rod+=r.rodKg;return s},{vol:0,cement:0,sand:0,stone:0,rod:0});
- const cv=unit()==="ft"?total.vol/0.0283168466:total.vol;
- const sand=unit()==="ft"?total.sand/0.0283168466:total.sand;
- const stone=unit()==="ft"?total.stone/0.0283168466:total.stone;
- const u=unit()==="ft"?"ঘনফুট":"ঘনমিটার";
- el("summaryBody").innerHTML=`<div class="summary-item"><span>হিসাবের সংখ্যা</span><b>${records.length}টি</b></div>
- <div class="summary-item"><span>মোট কংক্রিট</span><b>${fmt(cv)} ${u}</b></div>
- <div class="summary-item"><span>মোট রড</span><b>${fmt(total.rod)} কেজি</b></div>
- <div class="summary-item"><span>মোট সিমেন্ট</span><b>${fmt(total.cement)} ব্যাগ</b></div>
- <div class="summary-item"><span>মোট বালু</span><b>${fmt(sand)} ${u}</b></div>
- <div class="summary-item"><span>মোট পাথর</span><b>${fmt(stone)} ${u}</b></div>`;
-}
-function clearAll(){if(confirm("সব হিসাব মুছে ফেলবেন?")){records.length=0;renderSummary();}}
-init();
-</script>
+<div id="countWrap"><label id="countLabel">সংখ্যা</label><input id="memberCount" type="number" min="1" value="1"></div>
+<hr><h2>মালামালের অনুপাত</h2>
+<div class="three"><div><label>সিমেন্ট</label><input id="cementRatio" type="number" min="0" step="any" placeholder="1"></div><div><label>বালু</label><input id="sandRatio" type="number" min="0" step="any" placeholder="2"></div><div><label>পাথর/খোয়া</label><input id="stoneRatio" type="number" min="0" step="any" placeholder="4"></div></div>
+<p class="note">শুকনা ভলিউম ১.৫৪ গুণ এবং ১ ব্যাগ সিমেন্ট ১.২৫ ঘনফুট ধরে আনুমানিক হিসাব।</p>
+<hr><h2>রডের হিসাব</h2>
+<div class="three"><div><label>রডের ব্যাস (মিমি)</label><input id="rodDia" type="number" min="0" step="any" placeholder="12"></div><div><label>রড সংখ্যা</label><input id="rodPieces" type="number" min="0" step="any" placeholder="8"></div><div><label>প্রতি রড দৈর্ঘ্য (ফুট)</label><input id="rodLength" type="number" min="0" step="any" placeholder="12"></div></div>
+<div id="ringSection" class="hidden"><hr><h2>রিং / স্টিরাপের আলাদা হিসাব</h2><div class="three"><div><label>রিং রড ব্যাস (মিমি)</label><select id="ringDia"><option>6</option><option>8</option><option>10</option><option>12</option></select></div><div><label>রিং ব্যবধান (ইঞ্চি)</label><input id="ringSpacing" type="number" min="0" step="any"></div><div><label>রিং সংখ্যা (ঐচ্ছিক)</label><input id="ringPieces" type="number" min="0" step="any"></div></div><p class="note">রিংয়ের প্রতিটি পাশে ১.৫ ইঞ্চি বাদ (মোট ৩ ইঞ্চি), পরিসীমায় মোট ২ ইঞ্চি হুক যোগ।</p></div>
+<div class="actions"><button id="calculateBtn" class="gold">হিসাব করুন</button><button id="resetBtn" class="secondary">রিসেট / ক্লিয়ার</button></div>
+<div id="result" class="result hidden" aria-live="polite"></div></section></section></main>
+<footer>বিল্ডিং অল হিসাব<br>মালিক: মোঃ মনিরুল ইসলাম | মাটিরাঙা, খাগড়াছড়ি</footer>
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getAuth,GoogleAuthProvider,signInWithRedirect,getRedirectResult,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-const firebaseConfig={
- apiKey:"AIzaSyAUYIhshblrRUSF1f7Xfrzu_VEFsfRp_kg",
- authDomain:"rajmistri-calculator.firebaseapp.com",
- projectId:"rajmistri-calculator",
- storageBucket:"rajmistri-calculator.firebasestorage.app",
- messagingSenderId:"729197870039",
- appId:"1:729197870039:web:2682947758cfd3afd9a992",
- measurementId:"G-VQJGNSZ632"
-};
-try{
- const app=initializeApp(firebaseConfig),auth=getAuth(app),provider=new GoogleAuthProvider();
- window.googleLogin=()=>signInWithRedirect(auth,provider).catch(e=>alert("লগইন সমস্যা: "+e.message));
- window.googleLogout=()=>signOut(auth).catch(e=>alert(e.message));
- getRedirectResult(auth).catch(e=>console.warn("Google login:",e));
- onAuthStateChanged(auth,user=>{
-  document.getElementById("loginBtn").classList.toggle("hidden",!!user);
-  document.getElementById("logoutBtn").classList.toggle("hidden",!user);
-  if(user)document.getElementById("loginBtn").textContent=user.displayName||"লগইন হয়েছে";
- });
-}catch(e){console.warn("Firebase not initialized",e)}
-</script>
-</body>
-</html>
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithRedirect,getRedirectResult,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+const firebaseConfig={apiKey:"AIzaSyAsKbFXDFlsPxWZnqzWJZt16IiIqa7rpRU",authDomain:"building-all-hisab.firebaseapp.com",projectId:"building-all-hisab",storageBucket:"building-all-hisab.firebasestorage.app",messagingSenderId:"477562015221",appId:"1:477562015221:web:caf48aebdf85377ef9a4bc"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),provider=new GoogleAuthProvider();
+const $=id=>document.getElementById(id);
+$("googleBtn").onclick=async()=>{try{$("authMsg").textContent="Google লগইন পৃষ্ঠা খোলা হচ্ছে...";await signInWithRedirect(auth,provider);}catch(e){$("authMsg").textContent="লগইন সমস্যা: "+(e.message||e.code);}};
+getRedirectResult(auth).catch(e=>{$("authMsg").textContent="Google লগইন সমস্যা: "+(e.message||e.code);});
+const pages=[["footing","ফুটিং","🧱","ফুটিং ও বেজ"],["column","কলাম","🏗️","কলামের কংক্রিট ও রড"],["grade","গ্রেড বিম","▰","গ্রেড বিম"],["roofbeam","রুফ বিম","▬","রুফ বিম"],["stair","সিঁড়ি","🪜","সিঁড়ির হিসাব"],["roof","ছাদ","🏠","ছাদের স্ল্যাব"],["lintel","লিন্টার","▱","দরজা-জানালার লিন্টার"],["masonry","গাঁথুনি","🧱","ইটের গাঁথুনি"],["plaster","প্লাস্টার","🪣","দেয়াল/ছাদের প্লাস্টার"]];
+const ringPages=["column","grade","roofbeam"];let currentPage=null,currentUid=null;
+function renderHome(){$("pageButtons").innerHTML="";pages.forEach(([id,name,ico,desc])=>{const b=document.createElement("button");b.className="pagebtn";b.innerHTML=`<span>${ico}</span><span>${name}<small>${desc}</small></span>`;b.onclick=()=>openPage(id);$("pageButtons").appendChild(b);});$("home").classList.remove("hidden");$("calculator").classList.add("hidden");renderSaved();}
+function setUser(user){currentUid=user?.uid||null;$("authPanel").classList.toggle("hidden",!!user);$("appPanel").classList.toggle("hidden",!user);if(user){$("welcome").textContent="স্বাগতম — "+(user.displayName||user.email||"ব্যবহারকারী");renderHome();}}
+onAuthStateChanged(auth,setUser);
+$("logoutBtn").onclick=()=>signOut(auth);
+function openPage(id){currentPage=id;const p=pages.find(x=>x[0]===id);$("calcTitle").textContent=p[1]+" — হিসাব";$("home").classList.add("hidden");$("calculator").classList.remove("hidden");$("ringSection").classList.toggle("hidden",!ringPages.includes(id));$("countWrap").classList.toggle("hidden",id==="roof"||id==="plaster");$("countLabel").textContent=id==="footing"?"ফুটিং সংখ্যা":id==="column"?"কলাম সংখ্যা":"একই মাপের সদস্য সংখ্যা";$("result").classList.add("hidden");}
+$("backHome").onclick=renderHome;
+function toFeet(v,u){v=Number(v)||0;return u==="ft"?v:u==="in"?v/12:u==="m"?v*3.280839895:v/304.8;}
+function fmt(n){return Number.isFinite(n)?n.toFixed(2):"0.00";}
+function calculate(){const L=toFeet($("length").value,$("lengthUnit").value),W=toFeet($("width").value,$("widthUnit").value),H=toFeet($("height").value,$("heightUnit").value),count=Math.max(1,Number($("memberCount").value)||1);if(!L||!W||!H){$("result").textContent="দৈর্ঘ্য, প্রস্থ ও উচ্চতার সঠিক মাপ দিন।";$("result").classList.remove("hidden");return;}
+let volume=L*W*H*count;if(currentPage==="plaster")volume=2*(L+W)*H;if(currentPage==="masonry")volume=L*H*W;
+const dry=volume*1.54,cr=Number($("cementRatio").value),sr=Number($("sandRatio").value),tr=Number($("stoneRatio").value),sum=cr+sr+tr;let material="অনুপাত পূরণ করলে মালামালের হিসাব দেখাবে।";
+if(sum>0){material=`সিমেন্ট: ${fmt(dry*cr/sum/1.25)} ব্যাগ\nবালু: ${fmt(dry*sr/sum)} ঘনফুট\nপাথর/খোয়া: ${fmt(dry*tr/sum)} ঘনফুট`;}
+const dia=Number($("rodDia").value)||0,pieces=Number($("rodPieces").value)||0,rodLen=Number($("rodLength").value)||0,rodKg=dia>0?dia*dia/162*rodLen*pieces:0;let ringText="";
+if(ringPages.includes(currentPage)){const a=Math.max(0,L*12-3),b=Math.max(0,W*12-3),one=2*(a+b)+2;let rp=Number($("ringPieces").value)||0;const spacing=Number($("ringSpacing").value)||0;if(!rp&&spacing>0)rp=Math.floor(H*12/spacing)+1;const rd=Number($("ringDia").value)||0,ringKg=rd>0?rd*rd/162*(one/12)*rp:0;ringText=`\n\nএকটি রিংয়ের দৈর্ঘ্য: ${fmt(one)} ইঞ্চি\nরিং সংখ্যা: ${rp} টি\nরিংয়ের মোট ওজন: ${fmt(ringKg)} কেজি`;}
+const result=`আনুমানিক কংক্রিট: ${fmt(volume)} ঘনফুট\n${material}\n\nমূল রডের ওজন: ${fmt(rodKg)} কেজি${ringText}\n\nদ্রষ্টব্য: প্রাথমিক আনুমানিক হিসাব। প্রকৌশলীর অনুমোদিত নকশা, কভার, ল্যাপ ও বেন্ড অনুযায়ী যাচাই করুন।`;
+$("result").textContent=result;$("result").classList.remove("hidden");const key="bah-data-"+currentUid;let rows=[];try{rows=JSON.parse(localStorage.getItem(key)||"[]");}catch{}rows.unshift({page:pages.find(x=>x[0]===currentPage)[1],date:new Date().toLocaleString("bn-BD"),result});localStorage.setItem(key,JSON.stringify(rows.slice(0,50)));renderSaved();}
+function renderSaved(){if(!currentUid)return;let rows=[];try{rows=JSON.parse(localStorage.getItem("bah-data-"+currentUid)||"[]");}catch{}$("savedList").textContent=rows.length?rows.slice(0,10).map((r,i)=>`${i+1}. ${r.page} — ${r.date}\n${r.result}`).join("\n\n"):"এখনো কোনো হিসাব সংরক্ষিত নেই।";}
+$("calculateBtn").onclick=calculate;
+$("resetBtn").onclick=()=>{["length","width","height","memberCount","cementRatio","sandRatio","stoneRatio","rodDia","rodPieces","rodLength","ringSpacing","ringPieces"].forEach(id=>$(id).value="");$("memberCount").value="1";$("result").textContent="";$("result").classList.add("hidden");};
+</script></body></html>
